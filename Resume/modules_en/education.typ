@@ -9,7 +9,7 @@
   date: [2022],
   location: [Barcelona, Spain],
   description: list(
-    [Thesis: "Chatbots in Recruitment and Selection Practices" (Grade: 9.5/10)],
+    [Thesis on chatbots in recruitment (9.5/10), published at MCIS 2022 (#link("https://aisel.aisnet.org/mcis2022/7")[paper])],
   ),
 )
 

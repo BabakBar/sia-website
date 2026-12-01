@@ -42,84 +42,43 @@ language = "en"
         display_footer = false
 
 [inject]
-    # ATS keyword injection (invisible to humans)
+    # Hidden ATS keywords, rendered as 2pt white text AFTER the content (see template/src/lib.typ),
+    # so parsed text starts with the name. Rules for this list:
+    #   1. Only terms Sia can defend in an interview; no aspirational skills.
+    #   2. Prefer synonyms and long forms of visible terms (AKS -> Azure Kubernetes Service);
+    #      a term already visible gains nothing from being hidden.
+    #   3. Tailor per job in jobs/<name>.toml; if a job's key term is missing, add it to a
+    #      visible bullet first and only use the hidden list for spelling variants.
     inject_ai_prompt = false
     inject_keywords = true
     injected_keywords_list = [
-        "Cloud Engineer",
-        "Platform Engineer",
-        "Cloud Architect",
-        "Solutions Architecture",
-        "Architectural Design",
-        "Architectural Approach",
-        "Scoping Business Requirements",
-        "Scalable Solutions",
-        "Architecture Reviews",
-        "IaC Reviews",
-        "Security Reviews",
-        "Engineering Standards",
-        "Cloud Best Practices",
-        "Azure",
-        "Azure Landing Zones",
-        "Azure Policy",
-        "AWS",
-        "Terraform",
-        "Infrastructure as Code",
-        "IaC",
-        "Policy-as-Code",
-        "Bicep",
-        "ARM Templates",
-        "CloudFormation",
-        "Databricks",
-        "Azure Databricks",
-        "Unity Catalog",
-        "Kubernetes",
-        "Docker",
-        "CI/CD",
-        "DevOps",
-        "Service Principal",
-        "Managed Identity",
-        "FinOps",
-        "Cost Optimization",
-        "Disaster Recovery",
-        "BCDR",
-        "Python",
-        "Cloud Architecture",
-        "Multi-cloud",
-        "Cloud Security",
-        "Identity and Access Management",
-        "IAM",
-        "Network Security Groups",
-        "NSG",
-        "Private Link",
-        "Private Endpoints",
-        "VNet",
-        "Networking",
-        "Hub-Spoke",
-        "ExpressRoute",
-        "Transit Gateway",
-        "Data Platform",
-        "Azure Functions",
-        "Bash",
-        "PowerShell",
-        "Git",
-        "GitHub Actions",
-        "Azure DevOps",
-        "Observability",
-        "Prometheus",
-        "Grafana",
-        "Stakeholder Management",
-        "Cross-functional Collaboration",
-        "Technical Leadership",
-        "Agile",
-        "Scrum",
-        "Data Engineering",
-        "Large Language Models",
-        "LLM",
-        "Generative AI",
-        "AI Integration",
-        "RAG",
-        "Retrieval-Augmented Generation"
+        # Roles
+        "Cloud Solutions Architect", "Integration Architect",
+        "Data Platform Architect", "Platform Engineer", "Solution Architecture",
+        # Azure long forms and services
+        "Microsoft Azure", "Azure Kubernetes Service", "Azure API Management",
+        "Microsoft Entra ID", "Azure Active Directory", "Azure Data Factory", "Azure Key Vault",
+        "Azure Landing Zones", "Hub-and-Spoke",
+        "Virtual Network", "Network Security Groups", "Managed Identity",
+        # Integration
+        "Enterprise Integration", "API Design", "REST API", "GraphQL",
+        "SAP Integration", "Middleware",
+        # Data and AI
+        "Apache Spark", "Data Engineering", "Data Governance",
+        "Generative AI", "Large Language Models", "LLM", "Retrieval-Augmented Generation",
+        "Machine Learning", "AI Agents", "Model Context Protocol", "Lakehouse Architecture", "GitHub Copilot",
+        # IaC and delivery
+        "Infrastructure as Code", "IaC", "Terraform Modules", "ARM Templates", "CI/CD",
+        "DevOps", "Git", "Containerization",
+        # Security, reliability, cost
+        "Cloud Security", "Identity and Access Management", "IAM",
+        "Secrets Management", "Compliance",
+        "Disaster Recovery", "Business Continuity", "Incident Management", "Root Cause Analysis",
+        "Observability", "Monitoring", "Cost Optimization", "Cloud Cost Management",
+        # Leadership and ways of working
+        "Technical Leadership", "Team Leadership", "Stakeholder Management", "Vendor Management",
+        "Cross-functional Collaboration", "Architecture Reviews", "Agile", "Scrum", "SAFe",
+        "PI Planning", "Multi-cloud",
     ]
 
 [personal]
@@ -158,6 +117,6 @@ language = "en"
             text = "Hannover, Germany"
 
 [lang.en]
-    header_quote = "Cloud Engineer | Solution Architect | Platform & Data"
+    header_quote = "Cloud Architect | Azure Integration & Data Platforms | Platform Governance & AI"
     cv_footer = "Curriculum vitae"
     letter_footer = "Cover letter"

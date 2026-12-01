@@ -4,17 +4,9 @@
 #cv-section("Certifications")
 
 #cv-entry(
-  title: [AWS Certified Solutions Architect – Associate],
+  title: [AWS Certified Cloud Practitioner],
   society: [Amazon Web Services],
-  date: [Oct 2024],
-  location: [],
-  description: [],
-)
-
-#cv-entry(
-  title: [AZ-104: Microsoft Azure Administrator],
-  society: [Microsoft],
-  date: [In Progress],
+  date: [],
   location: [],
   description: [],
 )

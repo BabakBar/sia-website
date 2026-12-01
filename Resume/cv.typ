@@ -32,5 +32,4 @@
 	  "skills",
 	  "education",
 	  "projects",
-	  "publications",
 	))
