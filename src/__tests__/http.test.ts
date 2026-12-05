@@ -18,7 +18,8 @@ describe.runIf(Boolean(baseUrl))('real HTTP serving contract', () => {
     for (const [path, text] of [
       ['/', 'Selected work'],
       ['/about', 'About me'],
-      ['/blog', 'Posts'],
+      ['/blog', 'How I run this website'],
+      ['/blog/how-i-run-this-website', 'Hetzner VPS'],
     ]) {
       const response = await request(path);
       expect(response.status, path).toBe(200);
@@ -84,9 +85,14 @@ describe.runIf(Boolean(baseUrl))('real HTTP serving contract', () => {
     const image = await request('/og-image.png');
     expect(image.status).toBe(200);
     expect(image.headers.get('content-type')).toContain('image/png');
+    const postCover = await request('/blog/how-i-run-this-website.webp');
+    expect(postCover.status).toBe(200);
+    expect(postCover.headers.get('content-type')).toContain('image/webp');
     const sitemap = await request('/sitemap.xml');
     expect(sitemap.status).toBe(200);
-    expect(await sitemap.text()).toContain(`<loc>${SITE_URL}/about</loc>`);
+    const sitemapXml = await sitemap.text();
+    expect(sitemapXml).toContain(`<loc>${SITE_URL}/about</loc>`);
+    expect(sitemapXml).toContain(`<loc>${SITE_URL}/blog/how-i-run-this-website</loc>`);
     const homepage = await (await request('/')).text();
     const assetPath = homepage.match(/<script type="module"[^>]*src="(\/assets\/[^"]+\.js)"/)?.[1];
     expect(assetPath).toBeDefined();

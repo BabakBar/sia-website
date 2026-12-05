@@ -19,7 +19,20 @@ describe('renderRouteHtml', () => {
     expect(head.match(/name="description"/g)).toHaveLength(1);
     expect(head.match(/<title>/g)).toHaveLength(1);
     expect(body).toContain('<div id="root">');
-    expect(body).toContain('No posts yet.');
+    expect(body).toContain('How I run this website');
+  });
+
+  it('prerenders the published article body and metadata without browser JavaScript', async () => {
+    const html = renderRouteHtml(template, await renderRoute('/blog/how-i-run-this-website'));
+    const [head, body] = html.split('</head>');
+
+    expect(head).toContain('<title>How I run this website | Babak Barghi</title>');
+    expect(head).toContain('<link rel="canonical" href="https://www.babakbarghi.com/blog/how-i-run-this-website"');
+    expect(head).toContain('property="og:type" content="article"');
+    expect(html).toContain('"@type":"Article"');
+    expect(body).toContain('How I run this website');
+    expect(body).toContain('Hetzner VPS');
+    expect(body).not.toContain('Loading post');
   });
 
   it('exports escaped article metadata and safe JSON-LD for published posts', () => {

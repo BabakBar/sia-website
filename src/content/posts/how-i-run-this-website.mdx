@@ -1,0 +1,71 @@
+<figure className="post-cover">
+  <img
+    src="/blog/how-i-run-this-website.webp"
+    width={1440}
+    height={720}
+    alt="A minimalist architectural screenprint of a small modular pavilion drawn in cream lines on dark charcoal drafting paper."
+  />
+  <figcaption>A simple structure, an illustration.</figcaption>
+</figure>
+
+Before I write about other projects, I figured I should write down how this site itself works.
+
+I wanted something small that I run myself. I already pay for a Hetzner VPS with Coolify for my side projects, so hosting a personal website there costs me nothing extra. There is no database and no CMS. Posts are just MDX files sitting in the repo.
+
+When I push to `master`, GitHub Actions builds the site with Bun and Vite, runs the tests, and pre-renders every page into static HTML. That output gets packed into a small `nginx` container and deployed to the VPS through Coolify.
+
+<figure className="site-arch" aria-label="Big-picture architecture of babakbarghi.com showing how posts ship and how visitors read pages">
+  <div className="site-arch-board">
+    <div className="site-arch-lane">
+      <div className="site-arch-lane-label">Ship a post</div>
+      <div className="site-arch-steps">
+        <div className="site-arch-box">
+          <b>Git</b>
+          <span>Write MDX, push to master</span>
+        </div>
+        <span className="site-arch-arrow" aria-hidden="true">→</span>
+        <div className="site-arch-box">
+          <b>GitHub Actions</b>
+          <span>Test &amp; build static HTML</span>
+        </div>
+      </div>
+    </div>
+
+    <div className="site-arch-lane">
+      <div className="site-arch-lane-label">Read a page</div>
+      <div className="site-arch-steps">
+        <div className="site-arch-box">
+          <b>Visitor</b>
+          <span>Opens a link</span>
+        </div>
+        <span className="site-arch-arrow" aria-hidden="true">→</span>
+        <div className="site-arch-box">
+          <b>Cloudflare</b>
+          <span>DNS &amp; HTTPS</span>
+        </div>
+      </div>
+    </div>
+
+    <div className="site-arch-merge" aria-hidden="true">
+      <span>→</span>
+      <span>→</span>
+    </div>
+
+    <div className="site-arch-origin">
+      <div className="site-arch-lane-label">Hetzner VPS</div>
+      <div className="site-arch-box site-arch-box--origin">
+        <b>Coolify · nginx</b>
+        <span>Serves HTML from disk</span>
+        <span>Proxies cookie-free Umami stats</span>
+        <span>Exposes /revision.txt for deploy checks</span>
+      </div>
+    </div>
+  </div>
+  <figcaption>How a push to master and a page visit meet on the VPS.</figcaption>
+</figure>
+
+When someone visits the site, Cloudflare handles DNS and HTTPS and sends the request to `nginx`, which serves the HTML files from disk. For basic pageviews, `nginx` also proxies requests to my own Umami instance on the same domain, without cookies.
+
+Each build writes its Git commit hash into [/revision.txt](https://www.babakbarghi.com/revision.txt). After Coolify deploys a new container, GitHub Actions checks that file until the new commit shows up, so I know the push actually went live.
+
+That’s pretty much it. It’s a boring setup, which is why I like it. I can leave it alone for months and still know what’s going on when I come back to it.

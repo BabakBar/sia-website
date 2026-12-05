@@ -30,6 +30,15 @@ describe('static route rendering', () => {
     const html = await renderRoute('/blog');
 
     expect(html).toContain('Posts');
+    expect(html).toContain('How I run this website');
+  });
+
+  it('renders the published post without browser JavaScript', async () => {
+    const html = await renderRoute('/blog/how-i-run-this-website');
+
+    expect(html).toContain('How I run this website');
+    expect(html).toContain('/blog/how-i-run-this-website.webp');
+    expect(html).toContain('Hetzner VPS');
   });
 
   it('renders the existing not-found page for the static error document', async () => {
