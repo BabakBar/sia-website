@@ -5,7 +5,7 @@
 
 #block[
   *BoringHannover* #h(4pt) #link("https://boringhannover.de")[boringhannover.de] #h(2pt)•#h(2pt) #link("https://github.com/BabakBar/BoringHannover")[GitHub Repo]\
-  #text(size: 9pt)[Events aggregator for Hannover with pluggable scraper architecture — pulls from 8+ local sources, now extending to a multi-city platform (Python, BeautifulSoup, Astro; GitHub Actions → Docker → Coolify → Hetzner VPS)]
+  #text(size: 9pt)[Live events platform unifying 20+ city sources into one weekly guide; \~300 views/month (Python, BeautifulSoup, Astro; GitHub Actions → Docker → Coolify → Hetzner VPS)]
 ]
 
 #v(2pt)

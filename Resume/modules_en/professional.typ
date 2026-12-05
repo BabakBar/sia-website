@@ -10,10 +10,10 @@
   date: [06/2026 – Present],
   location: [Hannover, Germany],
   description: list(
-    [Own the architecture of a global Salesforce–SAP–Databricks integration platform on Azure serving 57 countries; lead a team of 6 across the USA, Germany, India and Malaysia plus an external delivery partner],
-    [Set security standards across Azure and Databricks: identity-first access, least privilege, secrets hygiene, ISO 27001 audit readiness],
-    [Built resilience into business-critical CRM data through backup and recovery, incident response and blameless post-mortems],
-    [Own platform cost and engineering practice: introduced FinOps with AI/LLM cost attribution, drive Terraform IaC on Azure Verified Modules and lead the team's move to GitHub and Copilot],
+    [Own the end-to-end architecture of a global Salesforce–Azure–SAP integration platform (APIs, event-driven integration, Databricks); lead a team of 6 across the USA, Germany, India and Malaysia],
+    [Own security and compliance architecture: ISO 27001 controls, workload identities, secrets governance from code to runtime],
+    [Drive the modernization strategy and advise leadership on architecture, cost and tooling decisions: Terraform on Azure Verified Modules, GitHub, AI-assisted engineering],
+    [Own platform cost and reliability: introduced FinOps across Azure, Databricks and AI/LLM services; lead root-cause analysis of cross-platform incidents],
   ),
 )
 
@@ -24,15 +24,15 @@
   date: [07/2025 – 05/2026],
   location: [Hannover, Germany],
   description: list(
-    [Architected Azure Databricks platform (dev+prod) for a 13-person Data/Analytics team; Terraform-built secure baseline (VNet injection, private endpoints, NSGs, Unity Catalog) for repeatable, auditable AI/ML deployments],
-    [Automated SFTP credential rotation for 3 plants (Azure Automation, Key Vault); shipped a CMDB microservice (5 Azure Functions)],
+    [Architected the Azure Databricks platform (dev and prod) for a 13-person data team; its Terraform-defined secure baseline (VNet injection, private endpoints, NSGs, Unity Catalog) made AI/ML deployments repeatable and auditable],
+    [Automated SFTP credential rotation at 3 plants, replacing a manual process; built a CMDB service for asset compliance],
   ),
 )
 
 // Continental AG - IT Systems Engineer
 #cv-entry(
   title: [IT Systems Engineer],
-  society: [Continental AG],
+  society: [Continental AG - Automotive - R&D],
   date: [09/2022 – 06/2025],
   location: [Germany & Mexico],
   description: list(

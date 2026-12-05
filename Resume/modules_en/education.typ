@@ -9,7 +9,7 @@
   date: [2022],
   location: [Barcelona, Spain],
   description: list(
-    [Thesis on chatbots in recruitment (9.5/10), published at MCIS 2022 (#link("https://aisel.aisnet.org/mcis2022/7")[paper])],
+    [Thesis on AI chatbots in recruitment; first-author paper at #link("https://aisel.aisnet.org/mcis2022/7")[MCIS 2022], Association for Information Systems],
   ),
 )
 

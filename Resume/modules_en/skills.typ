@@ -10,7 +10,7 @@
 
 #cv-skill(
   type: [Data],
-  info: [Databricks · Unity Catalog · Delta Lake · Serverless SQL · Spark · Power BI · FinOps],
+  info: [Databricks · Unity Catalog · Delta Lake · Serverless SQL · Spark · Power BI],
 )
 
 #cv-skill(

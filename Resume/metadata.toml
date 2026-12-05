@@ -117,6 +117,6 @@ language = "en"
             text = "Hannover, Germany"
 
 [lang.en]
-    header_quote = "Cloud Architect | Azure Integration & Data Platforms | Platform Governance & AI"
+    header_quote = "Cloud Architect | Integration & Data Platforms | Security, FinOps & AI"
     cv_footer = "Curriculum vitae"
     letter_footer = "Cover letter"
