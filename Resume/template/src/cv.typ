@@ -3,7 +3,6 @@
 */
 
 #import "@preview/fontawesome:0.6.0": *
-#import "./utils/injection.typ": _inject
 #import "./utils/styles.typ": _latin-font-list, _latin-header-font, _awesome-colors, _regular-colors, _set-accent-color, h-bar
 #import "./utils/lang.typ": _is-non-latin, _default-date-width
 
@@ -167,9 +166,6 @@
 ) = {
   // Parameters
   let header-alignment = eval(metadata.layout.header.header_align)
-  let inject-ai-prompt = metadata.inject.inject_ai_prompt
-  let inject-keywords = metadata.inject.inject_keywords
-  let keywords = metadata.inject.injected_keywords_list
   let personal-info = metadata.personal.info
   let first-name = metadata.personal.first_name
   let last-name = metadata.personal.last_name
@@ -183,13 +179,6 @@
   if non-latin {
     non-latin-name = metadata.lang.non_latin.name
   }
-
-  // Injection
-  _inject(
-    inject-ai-prompt: inject-ai-prompt,
-    inject-keywords: inject-keywords,
-    keywords: keywords,
-  )
 
   // Create styles
   let styles = _header-styles(header-font, regular-colors, accent-color, header-info-font-size)

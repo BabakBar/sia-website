@@ -3,29 +3,41 @@
 
 #cv-section("Professional Experience")
 
-// Continental AG - Cloud Engineer (Current Role)
+// Continental AG - Cloud Architect (Current Role)
 #cv-entry(
-  title: [Cloud Engineer],
-  society: [Continental AG - OESL],
-  date: [07/2025 – Present],
+  title: [Cloud Architect],
+  society: [Continental AG - CRM IT],
+  date: [06/2026 – Present],
   location: [Hannover, Germany],
   description: list(
-    [Architected Azure Databricks platform (dev+prod) for 13 person Data/Analytics team; established secure baseline via Terraform (VNet injection, private endpoints, NSGs, Unity Catalog) enabling enterprise AI/ML workloads with repeatable, auditable deployments],
-    [Designed automated SFTP credential rotation across 3 manufacturing plants using Azure Automation and Key Vault; yearly rotation with email notifications to replaced manual process],
-    [Deployed internal CMDB microservice solution (5 Azure Functions, Web App) for asset governance and compliance tracking]
+    [Own the end-to-end architecture of a global Salesforce–Azure–SAP integration platform (APIs, event-driven integration, Databricks); lead a team of 6 across the USA, Germany, India and Malaysia],
+    [Own security and compliance architecture: ISO 27001 controls, workload identities, secrets governance from code to runtime],
+    [Drive the modernization strategy and advise leadership on architecture, cost and tooling decisions: Terraform on Azure Verified Modules, GitHub, AI-assisted engineering],
+    [Own platform cost and reliability: introduced FinOps across Azure, Databricks and AI/LLM services; lead root-cause analysis of cross-platform incidents],
   ),
 )
 
-// Continental AG - IT Solutions Engineer
+// Continental AG - Cloud Engineer
+#cv-entry(
+  title: [Cloud Engineer],
+  society: [Continental AG - OESL],
+  date: [07/2025 – 05/2026],
+  location: [Hannover, Germany],
+  description: list(
+    [Architected the Azure Databricks platform (dev and prod) for a 13-person data team; its Terraform-defined secure baseline (VNet injection, private endpoints, NSGs, Unity Catalog) made AI/ML deployments repeatable and auditable],
+    [Automated SFTP credential rotation at 3 plants, replacing a manual process; built a CMDB service for asset compliance],
+  ),
+)
+
+// Continental AG - IT Systems Engineer
 #cv-entry(
   title: [IT Systems Engineer],
-  society: [Continental AG],
+  society: [Continental AG - Automotive - R&D],
   date: [09/2022 – 06/2025],
   location: [Germany & Mexico],
   description: list(
-    [Automated daily data pipeline for global Talent Matching platform (56 countries, 70k+ employee records): Python on AWS Lambda extracting and transforming SuccessFactors data],
-    [Built ML models across Tires R&D and production: Virtual Lab for tire compound prediction (150+ models, 10k+ lab tests) and RAG systems for manufacturing planning],
-    [Owned key delivery tasks across enterprise programs: Drove data validation/UAT readiness for SAP PP/IBP/APO rollouts (Belgium, Romania) and shipped internal Automotive Windows/Web applications],
+    [Automated daily Talent Matching pipeline (56 countries, 70k+ employee records): Python on AWS Lambda from SuccessFactors],
+    [Built ML for Tires R&D (Virtual Lab: 150+ models, 10k+ lab tests) and RAG for planning; led UAT readiness for SAP PP/IBP/APO rollouts],
   ),
 )
 
@@ -47,6 +59,6 @@
   date: [07/2018 – 09/2020],
   location: [Tehran, Iran],
   description: list(
-    [Implemented end-to-end ERP Supply Chain module for MIDHCO mining operations (7,000+ employees), managing system integration and large-scale data migration],
+    [Implemented ERP Supply Chain module for MIDHCO mining (7,000+ employees), incl. integration and data migration],
   ),
 )

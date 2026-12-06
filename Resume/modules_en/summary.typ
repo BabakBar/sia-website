@@ -5,5 +5,5 @@
 
 #block[
   #set text(size: 9pt)
-  Cloud Engineer and researcher who builds scalable cloud solutions that data/AI teams actually want to use. 8+ years shipping applications, infrastructure, automation, and ML systems at enterprise grade.
+  Cloud Architect and builder who designs secure, scalable platforms that data and AI teams actually want to use. 9 years shipping infrastructure, integration, automation and ML systems at enterprise scale across three continents.
 ]

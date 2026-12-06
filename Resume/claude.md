@@ -37,8 +37,9 @@ make job NAME=x # Create job-specific variant
 - Font warnings (Source Sans, Roboto) are avoided by default by using a Typst-available font in `metadata.toml`
 - Font Awesome 7 installed via homebrew (`brew install --cask font-fontawesome`)
 - English-only (German support removed)
-- Current role: Cloud Engineer at Continental (Azure/AWS, IaC, Data platforms)
-- AWS Certified Solutions Architect (Oct 2024), studying for AZ-104
+- Current role: Cloud Architect at Continental CRM IT since 06/2026 (Salesforce–Azure–SAP integration platform)
+- AWS Certified Cloud Practitioner (verified on Credly); AZ-401 beta taken 2026-11-08, result pending; AZ-104 dropped
+- Hidden keywords: on, rendered after the content (`template/src/lib.typ`) so parsed text starts with the name. List rules live in `metadata.toml` [inject]: defensible terms only, synonyms/long forms of visible terms, tailor per job
 
 ### Template Modifications
 
@@ -49,6 +50,8 @@ Modified `/Users/Sia/Library/Caches/typst/packages/preview/brilliant-cv/3.1.1/sr
 - Swapped positions line with contact info
 - Order: Name → Positions (header_quote) → Contact details
 - Reason: Better hierarchy, positions more prominent
+
+**Keyword injection:** moved from `_cv-header` (top of page) to the end of `cv()` in `template/src/lib.typ`.
 
 **Font sizes:**
 

@@ -22,7 +22,6 @@
 // 3. Skills (technical keywords for ATS)
 // 4. Education
 // 5. Projects (hands-on technical credibility)
-// 6. Publications (research credibility)
 // Optional: Advisory & Leadership (uncomment for roles valuing business acumen)
 
 #import-modules((
@@ -32,5 +31,4 @@
 	  "skills",
 	  "education",
 	  "projects",
-	  "publications",
 	))

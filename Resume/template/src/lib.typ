@@ -7,6 +7,7 @@
 #import "./letter.typ": *
 #import "./utils/lang.typ": *
 #import "./utils/styles.typ": *
+#import "./utils/injection.typ": _inject
 
 /* Layout */
 #let cv(
@@ -61,6 +62,12 @@
 
   _cv-header(metadata, profile-photo, header-font, _regular-colors, _awesome-colors)
   doc
+  // After the content so text extraction starts with the name, not the keyword list.
+  _inject(
+    inject-ai-prompt: metadata.inject.inject_ai_prompt,
+    inject-keywords: metadata.inject.inject_keywords,
+    keywords: metadata.inject.injected_keywords_list,
+  )
 }
 
 #let letter(
