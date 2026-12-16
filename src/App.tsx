@@ -11,9 +11,9 @@ export function AppRoutes() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="about" element={<About />} />
-        <Route path="blog" element={<Blog />} />
-        <Route path="blog/:slug" element={<Post />} />
+        <Route path="about" caseSensitive element={<About />} />
+        <Route path="blog" caseSensitive element={<Blog />} />
+        <Route path="blog/:slug" caseSensitive element={<Post />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

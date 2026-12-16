@@ -45,6 +45,9 @@ describe.runIf(Boolean(baseUrl))('real HTTP serving contract', () => {
   it('returns real 404s for an unknown page and a missing asset', async () => {
     for (const path of [
       '/release-check-missing-page',
+      '/release-check-missing-page/index.html',
+      '/ABOUT',
+      '/Blog/how-i-run-this-website',
       '/blog/release-check-missing-post',
       '/assets/release-check-missing.js',
     ]) {
@@ -55,6 +58,43 @@ describe.runIf(Boolean(baseUrl))('real HTTP serving contract', () => {
       expect(html, path).toContain('Nothing lives at this URL.');
       expect(html, path).toContain('<meta name="robots" content="noindex"');
     }
+  }, 20_000);
+
+  it('redirects prerendered index files to routes the browser can hydrate', async () => {
+    for (const [file, route] of [
+      ['/index.html', '/'],
+      ['/index%2ehtml', '/'],
+      ['/about/index.html', '/about'],
+      ['/about/%69ndex.html', '/about'],
+      ['/blog/how-i-run-this-website/index.html', '/blog/how-i-run-this-website'],
+    ]) {
+      const response = await fetch(new URL(`${file}?ref=test`, baseUrl), { redirect: 'manual' });
+      expect(response.status, file).toBe(301);
+      expect(response.headers.get('location'), file).toBe(`${route}?ref=test`);
+      expect((await request(route)).status, route).toBe(200);
+    }
+    expect((await request('/about/')).status).toBe(200);
+  }, 20_000);
+
+  it('redirects normalized page paths before the browser hydrates', async () => {
+    for (const [file, route] of [
+      ['//about', '/about'],
+      ['/blog//how-i-run-this-website', '/blog/how-i-run-this-website'],
+      ['/blog%2Fhow-i-run-this-website', '/blog/how-i-run-this-website'],
+      ['/about%2f', '/about/'],
+    ]) {
+      const url = new URL(baseUrl!);
+      url.pathname = file;
+      url.search = 'ref=test';
+      const response = await fetch(url, { redirect: 'manual' });
+      expect(response.status, file).toBe(301);
+      expect(response.headers.get('location'), file).toBe(`${route}?ref=test`);
+      expect((await fetch(new URL(route, baseUrl), { redirect: 'manual' })).status, route).toBe(200);
+    }
+
+    const missing = await request('/blog%2Funknown-post');
+    expect(missing.status).toBe(404);
+    expect(await missing.text()).toContain('Nothing lives at this URL.');
   }, 20_000);
 
   it('serves valid JavaScript from the first-party analytics proxy', async () => {

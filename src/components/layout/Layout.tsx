@@ -7,8 +7,8 @@ import { posts } from '@/content/posts';
 export default function Layout() {
   const { pathname } = useLocation();
   const navigationType = useNavigationType();
-  const blogIndex = useMatch('/blog');
-  const article = useMatch('/blog/:slug');
+  const blogIndex = useMatch({ path: '/blog', caseSensitive: true });
+  const article = useMatch({ path: '/blog/:slug', caseSensitive: true });
   const isBlog = blogIndex || posts.some(post => post.slug === article?.params.slug);
   const main = useRef<HTMLElement>(null);
   const previousPath = useRef(pathname);

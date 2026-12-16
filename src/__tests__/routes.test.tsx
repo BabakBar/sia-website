@@ -34,4 +34,9 @@ describe('routes', () => {
     renderAt('/does-not-exist');
     expect(screen.getByRole('heading', { name: /page not found/i })).toBeTruthy();
   });
+
+  it.each(['/ABOUT', '/Blog/how-i-run-this-website'])('matches the nginx 404 for %s', (path) => {
+    renderAt(path);
+    expect(screen.getByRole('heading', { name: /page not found/i })).toBeTruthy();
+  });
 });

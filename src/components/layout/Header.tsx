@@ -14,11 +14,11 @@ export default function Header() {
         <NavLink to="/" className={navLinkClass}>
           home
         </NavLink>
-        <NavLink to="/about" className={navLinkClass}>
+        <NavLink to="/about" caseSensitive className={navLinkClass}>
           about
         </NavLink>
         {posts.length > 0 && (
-          <NavLink to="/blog" className={navLinkClass}>
+          <NavLink to="/blog" caseSensitive className={navLinkClass}>
             posts
           </NavLink>
         )}
