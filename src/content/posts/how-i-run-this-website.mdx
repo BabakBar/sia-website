@@ -66,6 +66,6 @@ When I push to `master`, GitHub Actions builds the site with Bun and Vite, runs 
 
 When someone visits the site, Cloudflare handles DNS and HTTPS and sends the request to `nginx`, which serves the HTML files from disk. For basic pageviews, `nginx` also proxies requests to my own Umami instance on the same domain, without cookies.
 
-Each build writes its Git commit hash into [/revision.txt](https://www.babakbarghi.com/revision.txt). After Coolify deploys a new container, GitHub Actions checks that file until the new commit shows up, so I know the push actually went live.
+Each build writes its Git commit hash into `/revision.txt`. After Coolify deploys a new container, GitHub Actions checks that file until the new commit shows up, so I know the push actually went live.
 
 That’s pretty much it. It’s a boring setup, which is why I like it. I can leave it alone for months and still know what’s going on when I come back to it.

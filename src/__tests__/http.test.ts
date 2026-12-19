@@ -28,6 +28,7 @@ describe.runIf(Boolean(baseUrl))('real HTTP serving contract', () => {
       expect(html, path).toContain(text);
       expect(html, path).toContain(`rel="canonical" href="${SITE_URL}${path}"`);
       expect(html, path).toContain(`content="${SITE_URL}/og-image.png"`);
+      expect(html, path).not.toMatch(/href="[^"]*revision\.txt/);
       if (path === '/') {
         expect(html).toContain('BoringHannover');
         expect(html).toContain('FabrikTakt');
@@ -118,6 +119,10 @@ describe.runIf(Boolean(baseUrl))('real HTTP serving contract', () => {
       expect(headers.get('x-frame-options'), route).toBe('DENY');
       expect(headers.get('referrer-policy'), route).toBe('strict-origin-when-cross-origin');
       expect(headers.get('permissions-policy'), route).toContain('camera=()');
+    }
+    for (const route of ['/revision.txt', '/0003fb406392c14511a50a188de4d5e6.txt']) {
+      const { headers } = await request(route);
+      expect(headers.get('x-robots-tag'), route).toBe('noindex, nofollow');
     }
   }, 20_000);
 

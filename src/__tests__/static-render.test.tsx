@@ -39,6 +39,8 @@ describe('static route rendering', () => {
     expect(html).toContain('How I run this website');
     expect(html).toContain('/blog/how-i-run-this-website.webp');
     expect(html).toContain('Hetzner VPS');
+    expect(html).toContain('/revision.txt');
+    expect(html).not.toMatch(/href="[^"]*revision\.txt/);
   });
 
   it('renders the existing not-found page for the static error document', async () => {

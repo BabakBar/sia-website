@@ -89,6 +89,9 @@ for (const page of expectedPages) {
       throw new Error('Homepage still uses the retired dynamic content');
     }
   }
+  if (/href="[^"]*(?:\/revision\.txt|0003fb406392c14511a50a188de4d5e6\.txt)/.test(html)) {
+    throw new Error(`${page.file} links crawlers to a non-page text endpoint`);
+  }
 }
 
 const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
@@ -108,6 +111,13 @@ const nginx = await readFile(path.join(root, 'ops/nginx.conf'), 'utf8');
 
 if (!nginx.includes('try_files $uri $uri/index.html =404;')) {
   throw new Error('nginx must return 404 instead of falling back to the homepage');
+}
+
+for (const endpoint of ['/revision.txt', `/${indexNowKeyFile}`]) {
+  const location = nginx.match(new RegExp(`location = ${endpoint.replaceAll('.', '\\.')} \\{([^}]*)\\}`))?.[1];
+  if (!location?.includes('add_header X-Robots-Tag "noindex, nofollow" always;')) {
+    throw new Error(`nginx must mark ${endpoint} as noindex`);
+  }
 }
 
 console.log(`verified ${expectedPages.length} static pages + sitemap + nginx route contract`);
